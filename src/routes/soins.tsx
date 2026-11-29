@@ -4,6 +4,7 @@ import { BookingBand } from '@/components/atlas/booking-band'
 import { GoldFigure } from '@/components/atlas/gold-figure'
 import { PageIntro } from '@/components/atlas/page-intro'
 import { anchorOffset, PageNav } from '@/components/atlas/page-nav'
+import { VideoLoop } from '@/components/atlas/video-loop'
 import { Faq } from '@/components/faq'
 import {
   activeTreatments,
@@ -11,6 +12,7 @@ import {
   recoveryServices,
   type Treatment,
 } from '@/content/care'
+import { videos } from '@/content/photos'
 import { AppLink } from '@/lib/link'
 import { seo } from '@/lib/seo'
 import { faqNode } from '@/lib/structured-data'
@@ -159,11 +161,17 @@ function Physiotherapy() {
             lead="Vous faites l’exercice, le kiné le dose et le corrige. C’est le cœur de la rééducation."
             items={activeTreatments}
           />
-          <TreatmentList
-            title="Traitement passif"
-            lead="Fait par le kiné, surtout en phase aiguë, pour soulager et préparer le travail actif."
-            items={passiveTreatments}
-          />
+          <div className="grid content-start gap-8">
+            <TreatmentList
+              title="Traitement passif"
+              lead="Fait par le kiné, surtout en phase aiguë, pour soulager et préparer le travail actif."
+              items={passiveTreatments}
+            />
+            <VideoLoop
+              video={videos.treatmentRoom}
+              className="aspect-[4/5] w-full max-w-[360px] lg:max-w-none"
+            />
+          </div>
         </div>
       </div>
     </section>

@@ -4,6 +4,7 @@ import type * as React from 'react'
 
 import { BookingBand } from '@/components/atlas/booking-band'
 import { PageIntro } from '@/components/atlas/page-intro'
+import { PhotoSlot } from '@/components/atlas/photo-slot'
 import { anchorOffset, PageNav } from '@/components/atlas/page-nav'
 import { ContactDetails, OpeningHours } from '@/components/contact-section'
 import {
@@ -14,6 +15,7 @@ import {
 } from '@/components/ui/accordion'
 import { Card } from '@/components/ui/card'
 import { practice, type Practitioner, practitioners } from '@/content/practice'
+import { photos } from '@/content/photos'
 import { byCategory, type Fee, delmanFees, moeineFees } from '@/content/fees'
 import { seo } from '@/lib/seo'
 
@@ -103,6 +105,17 @@ function GettingHere() {
           <OpeningHours hours={practice.hours} className="text-[15px]" />
         </Card>
       </div>
+      {photos.reception && (
+        <div className={`${container} mt-12`}>
+          <div className="aspect-[4/3] overflow-hidden bg-inset sm:aspect-[16/9] lg:aspect-[21/9]">
+            <PhotoSlot
+              photo={photos.reception}
+              sizes="(min-width: 1176px) 1120px, 100vw"
+              className="object-[28%_50%]"
+            />
+          </div>
+        </div>
+      )}
     </section>
   )
 }

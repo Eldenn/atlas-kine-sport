@@ -5,7 +5,8 @@ import { createFileRoute } from '@tanstack/react-router'
 import { GoldFigure } from '@/components/atlas/gold-figure'
 import { BookingBand } from '@/components/atlas/booking-band'
 import { PhotoSlot } from '@/components/atlas/photo-slot'
-import { photos } from '@/content/photos'
+import { VideoLoop } from '@/components/atlas/video-loop'
+import { photos, videos } from '@/content/photos'
 import { seo } from '@/lib/seo'
 
 export const Route = createFileRoute('/cabinet')({
@@ -132,6 +133,31 @@ function PracticePage() {
           )}
         </div>
       </section>
+
+      {videos.receptionWalk && (
+        <section aria-labelledby="welcome-title" className="atlas-divide py-16 md:py-24">
+          <div
+            className={`${container} grid items-center gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] md:gap-16`}
+          >
+            <div>
+              <h2
+                id="welcome-title"
+                className="m-0 max-w-[18ch] font-display text-[clamp(30px,4vw,44px)] leading-tight"
+              >
+                L’accueil
+              </h2>
+              <p className="mt-5 mb-0 max-w-[52ch] text-[17px] leading-[1.7] text-fg-secondary">
+                À l’entrée, un coin pour patienter et la banque d’accueil. Les salles de soins sont
+                à part, au calme, pour le bilan et la thérapie manuelle.
+              </p>
+            </div>
+            <VideoLoop
+              video={videos.receptionWalk}
+              className="mx-auto aspect-[4/5] w-full max-w-[420px]"
+            />
+          </div>
+        </section>
+      )}
 
       <BookingBand title="Commencer par un bilan">
         <p className="m-0">

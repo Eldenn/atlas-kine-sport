@@ -15,15 +15,19 @@ export function PhotoSlot({
 }) {
   if (!photo) return null
   return (
-    <img
-      src={photo.src}
-      width={photo.width}
-      height={photo.height}
-      alt={photo.alt}
-      sizes={sizes}
-      loading="lazy"
-      decoding="async"
-      className={cn('size-full object-cover', className)}
-    />
+    <picture className="contents">
+      {photo.avif && <source type="image/avif" srcSet={photo.avif} sizes={sizes} />}
+      {photo.webp && <source type="image/webp" srcSet={photo.webp} sizes={sizes} />}
+      <img
+        src={photo.src}
+        width={photo.width}
+        height={photo.height}
+        alt={photo.alt}
+        sizes={sizes}
+        loading="lazy"
+        decoding="async"
+        className={cn('size-full object-cover', className)}
+      />
+    </picture>
   )
 }

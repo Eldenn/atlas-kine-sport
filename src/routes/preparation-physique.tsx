@@ -1,9 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { PageIntro } from '@/components/atlas/page-intro'
+import { PhotoSlot } from '@/components/atlas/photo-slot'
 import { anchorOffset, PageNav } from '@/components/atlas/page-nav'
 import { TrainingForm } from '@/components/atlas/training-form'
 import { trainingServices } from '@/content/care'
+import { photos } from '@/content/photos'
 import { practice } from '@/content/practice'
 import { AppLink } from '@/lib/link'
 import { seo } from '@/lib/seo'
@@ -110,6 +112,18 @@ function Services() {
           ))}
         </ul>
       </div>
+      {photos.guidedMachines && photos.freeWeights && (
+        <div className={`${container} mt-14 grid gap-5 sm:grid-cols-2`}>
+          {[photos.guidedMachines, photos.freeWeights].map((photo) => (
+            <figure key={photo.src} className="m-0 aspect-[4/5] overflow-hidden bg-inset">
+              <PhotoSlot
+                photo={photo}
+                sizes="(min-width: 1176px) 550px, (min-width: 640px) 50vw, 100vw"
+              />
+            </figure>
+          ))}
+        </div>
+      )}
     </section>
   )
 }
