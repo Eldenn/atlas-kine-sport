@@ -51,27 +51,28 @@ export const passiveTreatments: Treatment[] = [
   },
 ]
 
-/** Strength and conditioning services. Prices are in src/content/fees.ts (shown on /infos-pratiques). */
+/** Strength and conditioning services, as the practice's price list sets them out. Prices are in
+ * src/content/fees.ts (shown on /preparation-physique#tarifs). */
 export const trainingServices = [
   {
-    title: 'Bilan physique de départ',
-    text: 'Force, mobilité, saut, vitesse : des tests qui mesurent votre point de départ et fixent les objectifs. Les mêmes tests, refaits en cours de route, montrent ce qui progresse.',
+    title: 'Bilan et re-test',
+    text: 'Plateforme de saut, tests de force musculaire et de mobilité : votre point de départ, puis les mêmes tests pour mesurer la progression.',
   },
   {
-    title: 'Séances au cabinet',
-    text: 'En individuel, sur le plateau technique, de 30 minutes à 1 heure. À la séance ou par carnet, avec une planification du mois.',
+    title: 'Séances encadrées',
+    text: 'En individuel, 30, 45 ou 60 minutes encadrées sur un entraînement d’environ 1 h 30. À l’unité ou en carte de 5 ou 10 séances.',
   },
   {
-    title: 'Suivi au mois',
-    text: 'Un abonnement mensuel, adapté à votre calendrier sportif. Sur devis.',
+    title: 'Programme et suivi en ligne',
+    text: 'Un programme personnalisé de 4 semaines à suivre seul, ou un suivi en ligne au mois, avec échanges et ajustements.',
   },
   {
-    title: 'À distance ou hybride',
-    text: 'Un programme à suivre de votre côté, avec ou sans suivi en ligne, ou un mois qui alterne travail en autonomie et séances encadrées.',
+    title: 'Petit groupe',
+    text: 'Une heure encadrée pour un groupe constitué de 2 à 6 sportifs, toujours le même, sur le même créneau.',
   },
   {
-    title: 'Groupes et clubs',
-    text: 'Des séances de 2 à 6 personnes, ou la préparation physique d’une équipe. Sur devis pour les clubs.',
+    title: 'Accompagnements',
+    text: 'Bilan, suivi en ligne et séances encadrées réunis sur 1, 3 ou 9 mois, pour progresser sur la durée.',
   },
 ]
 

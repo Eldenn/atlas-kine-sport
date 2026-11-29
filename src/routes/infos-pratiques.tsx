@@ -3,6 +3,7 @@ import { AccessibilityIcon, CheckIcon, InfoIcon } from 'lucide-react'
 import type * as React from 'react'
 
 import { BookingBand } from '@/components/atlas/booking-band'
+import { FeeGroupTitle, FeeList, SessionTable } from '@/components/atlas/fee-tables'
 import { PageIntro } from '@/components/atlas/page-intro'
 import { PhotoSlot } from '@/components/atlas/photo-slot'
 import { anchorOffset, PageNav } from '@/components/atlas/page-nav'
@@ -16,7 +17,8 @@ import {
 import { Card } from '@/components/ui/card'
 import { practice, type Practitioner, practitioners } from '@/content/practice'
 import { photos } from '@/content/photos'
-import { byCategory, type Fee, delmanFees, moeineFees } from '@/content/fees'
+import { recoveryFees, trainingAlaCarte } from '@/content/fees'
+import { AppLink } from '@/lib/link'
 import { seo } from '@/lib/seo'
 
 export const Route = createFileRoute('/infos-pratiques')({
@@ -40,11 +42,6 @@ const sections = [
 
 // box-content, like PageIntro: the text lines up with the page title.
 const container = 'mx-auto box-content max-w-[1120px] px-5 md:px-7'
-
-const feesBySlug: Record<string, Fee[]> = {
-  'delman-ahmed-mustafa': delmanFees,
-  'moeine-khalifeh': moeineFees,
-}
 
 function SectionHeading({
   id,
@@ -252,47 +249,6 @@ function FirstSession() {
   )
 }
 
-function PractitionerFees({ p }: { p: Practitioner }) {
-  const groups = byCategory(feesBySlug[p.slug] ?? [])
-  const titleId = `fees-${p.slug}`
-  return (
-    <div
-      aria-labelledby={titleId}
-      role="group"
-      className="grid gap-8 border-t border-border-subtle pt-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12"
-    >
-      <div>
-        <h3 id={titleId} className="m-0 font-display text-[22px]">
-          {p.name}
-        </h3>
-        <p className="m-0 mt-1 text-[13.5px] text-muted-foreground">{p.profession}</p>
-      </div>
-      <div className={groups.length > 1 ? 'grid gap-x-12 gap-y-10 md:grid-cols-2' : 'grid'}>
-        {groups.map((g) => (
-          <div key={g.category}>
-            <h4 className="m-0 mb-2 font-mono text-[11px] font-semibold tracking-[0.1em] text-muted-foreground uppercase">
-              {g.category}
-            </h4>
-            <dl className="m-0">
-              {g.items.map((t) => (
-                <div
-                  key={t.label}
-                  className="flex items-baseline justify-between gap-6 border-b border-border-subtle py-3 last:border-b-0"
-                >
-                  <dt className="text-[15px] leading-[1.5] text-fg-secondary">{t.label}</dt>
-                  <dd className="m-0 text-[15px] whitespace-nowrap text-foreground tabular-nums">
-                    {t.price}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 function Fees() {
   return (
     <section
@@ -303,14 +259,36 @@ function Fees() {
       <div className={`${container} flex flex-col gap-12`}>
         <SectionHeading id="tarifs-title" title={sections[3].label}>
           <p className="m-0">
-            Préparation physique, coaching et massages hors prescription ne sont pas pris en charge
-            par l’Assurance maladie. Tarifs indicatifs, à confirmer avec le praticien.
+            La préparation physique et la récupération hors prescription ne sont pas prises en
+            charge par l’Assurance maladie. Ces tarifs sont ceux du cabinet, les mêmes quel que soit
+            le kinésithérapeute.
           </p>
         </SectionHeading>
-        <div className="flex flex-col gap-12">
-          {practitioners.map((p) => (
-            <PractitionerFees key={p.slug} p={p} />
-          ))}
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-16">
+          <div className="flex min-w-0 flex-col gap-10">
+            <div>
+              <FeeGroupTitle>Préparation physique, à la carte</FeeGroupTitle>
+              <FeeList fees={trainingAlaCarte} />
+            </div>
+            <div>
+              <FeeGroupTitle>Séances encadrées, en individuel</FeeGroupTitle>
+              <SessionTable caption="Séances encadrées en individuel, par durée encadrée" />
+            </div>
+            <p className="m-0 text-[14px] leading-[1.6] text-fg-secondary">
+              Petit groupe et accompagnements sur plusieurs mois :{' '}
+              <AppLink
+                href="/preparation-physique#tarifs"
+                className="underline hover:text-foreground"
+              >
+                tous les tarifs de préparation physique
+              </AppLink>
+              .
+            </p>
+          </div>
+          <div>
+            <FeeGroupTitle>Récupération</FeeGroupTitle>
+            <FeeList fees={recoveryFees} />
+          </div>
         </div>
       </div>
     </section>

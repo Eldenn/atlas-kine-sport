@@ -12,9 +12,10 @@ export const trainingStarts = {
 } as const
 
 export const trainingFormats = {
-  individual: 'Séances au cabinet, en individuel',
-  remote: 'Programme à distance ou suivi hybride',
-  group: 'En groupe, ou pour un club',
+  individual: 'Séances encadrées, en individuel',
+  online: 'Programme ou suivi en ligne',
+  group: 'Petit groupe (2 à 6 sportifs)',
+  programme: 'Accompagnement sur 1, 3 ou 9 mois',
   undecided: 'Je ne sais pas encore',
 } as const
 

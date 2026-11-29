@@ -204,7 +204,8 @@ function Training() {
               Un bilan physique de départ, recommandé pour mesurer la progression.
             </li>
             <li className="border-t border-border py-4">
-              Au cabinet, à distance ou en hybride, seul, en groupe ou avec un club.
+              Séances encadrées, programme ou suivi en ligne, petit groupe, accompagnement sur
+              plusieurs mois.
             </li>
             <li className="border-y border-border py-4">
               Une demande en ligne, par un formulaire.

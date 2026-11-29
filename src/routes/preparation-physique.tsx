@@ -1,13 +1,25 @@
 import { createFileRoute } from '@tanstack/react-router'
 
+import {
+  FeeGroupTitle,
+  FeeList,
+  GroupTable,
+  ProgrammeList,
+  SessionTable,
+} from '@/components/atlas/fee-tables'
 import { PageIntro } from '@/components/atlas/page-intro'
 import { PhotoSlot } from '@/components/atlas/photo-slot'
 import { anchorOffset, PageNav } from '@/components/atlas/page-nav'
 import { TrainingForm } from '@/components/atlas/training-form'
 import { trainingServices } from '@/content/care'
+import {
+  groupSessionsNote,
+  supervisedSessionsNote,
+  trainingAlaCarte,
+  trainingSessionNote,
+} from '@/content/fees'
 import { photos } from '@/content/photos'
 import { practice } from '@/content/practice'
-import { AppLink } from '@/lib/link'
 import { seo } from '@/lib/seo'
 
 export const Route = createFileRoute('/preparation-physique')({
@@ -17,7 +29,7 @@ export const Route = createFileRoute('/preparation-physique')({
       title: 'Préparation physique encadrée par un kinésithérapeute',
       name: 'Préparation physique',
       description:
-        'Préparation physique à Chasseneuil-du-Poitou, encadrée par un kinésithérapeute : bilan de départ, séances au cabinet, suivi à distance, groupes et clubs. Non remboursée.',
+        'Préparation physique à Chasseneuil-du-Poitou, encadrée par un kinésithérapeute : bilan, séances encadrées, suivi en ligne, petits groupes, accompagnements sur plusieurs mois, et leurs tarifs.',
     }),
   component: TrainingPage,
 })
@@ -26,6 +38,7 @@ const sections = [
   { id: 'remboursement', label: 'Non remboursée' },
   { id: 'prestations', label: 'Les prestations' },
   { id: 'bilan', label: 'Le bilan de départ' },
+  { id: 'tarifs', label: 'Tarifs' },
   { id: 'demande', label: 'Faire une demande' },
 ] as const
 
@@ -96,10 +109,10 @@ function Services() {
         <div>
           <SectionHeading id="prestations-title">Les prestations</SectionHeading>
           <p className="mt-5 mb-0 leading-relaxed text-fg-secondary">
-            Les formules et les tarifs varient selon le praticien.{' '}
-            <AppLink href="/infos-pratiques#tarifs" className="underline hover:text-foreground">
+            Les mêmes tarifs quel que soit le kinésithérapeute.{' '}
+            <a href="#tarifs" className="underline hover:text-foreground">
               Voir les tarifs
-            </AppLink>
+            </a>
             .
           </p>
         </div>
@@ -149,8 +162,8 @@ function Assessment() {
             <p className="atlas-eyebrow m-0 text-primary-text">Recommandé</p>
             <h3 className="mt-2 mb-0 font-display text-[26px]">Avec un bilan</h3>
             <p className="mt-3 mb-0 leading-relaxed text-fg-secondary">
-              Les tests de départ donnent des mesures de référence : force, mobilité, saut, vitesse.
-              Le programme part de ces chiffres, et les mêmes tests, refaits en cours de route,
+              Les tests de départ donnent des mesures de référence : force, mobilité, saut. Le
+              programme part de ces chiffres, et les mêmes tests, refaits en cours de route,
               montrent ce qui a progressé.
             </p>
           </div>
@@ -162,6 +175,52 @@ function Assessment() {
               nous n’aurons pas de données pour vérifier votre progression.
             </p>
           </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Prices() {
+  return (
+    <section
+      id="tarifs"
+      aria-labelledby="tarifs-title"
+      className={`${anchorOffset} py-16 md:py-24`}
+    >
+      <div className={`${container} grid grid-cols-1 gap-14`}>
+        <div>
+          <SectionHeading id="tarifs-title">Tarifs</SectionHeading>
+          <p className="mt-5 mb-0 max-w-[62ch] text-[17px] leading-[1.7] text-fg-secondary">
+            Non remboursés par l’Assurance maladie. Les mêmes tarifs quel que soit le
+            kinésithérapeute. {trainingSessionNote}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <FeeGroupTitle>À la carte</FeeGroupTitle>
+            <FeeList fees={trainingAlaCarte} />
+          </div>
+          <div>
+            <FeeGroupTitle>Séances encadrées, en individuel</FeeGroupTitle>
+            <SessionTable caption="Séances encadrées en individuel, par durée encadrée" />
+            <p className="mt-3 mb-0 text-[13.5px] leading-[1.6] text-fg-secondary">
+              {supervisedSessionsNote}
+            </p>
+            <div className="mt-12">
+              <FeeGroupTitle>Petit groupe, par personne</FeeGroupTitle>
+              <GroupTable caption="Séances d’une heure en petit groupe, tarif par personne" />
+              <p className="mt-3 mb-0 text-[13.5px] leading-[1.6] text-fg-secondary">
+                {groupSessionsNote}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <FeeGroupTitle>Accompagnements sur plusieurs mois</FeeGroupTitle>
+          <ProgrammeList />
         </div>
       </div>
     </section>
@@ -235,6 +294,7 @@ function TrainingPage() {
       <Reimbursement />
       <Services />
       <Assessment />
+      <Prices />
       <Request />
     </>
   )
