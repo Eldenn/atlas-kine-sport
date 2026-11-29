@@ -15,11 +15,26 @@ WebP (and AVIF) into `public/images/photos/` and fill in the entry.
 
 ## Slots on the site
 
-| Slot                | Page                                       | Format                               | What we see                                                         |
-| ------------------- | ------------------------------------------ | ------------------------------------ | ------------------------------------------------------------------- |
-| `trainingFloor`     | Home, "Une rééducation active"             | 4:3 landscape                        | The sprint track at floor level, the load area blurred behind.      |
-| `trainingFloorWide` | Le cabinet, under the training floor scene | 21:9 (cropped 16:9 and 4:3 on phone) | The whole training floor seen from the entrance, wall lamps on.     |
-| `emblem`            | Le cabinet, "Pourquoi Atlas"               | 4:5 portrait                         | The lit logo on the walnut slats, a plant at the edge of the frame. |
+| Slot                | Page                                       | Format                               | What we see                                                     | Delivered (Nov. 2026)               |
+| ------------------- | ------------------------------------------ | ------------------------------------ | --------------------------------------------------------------- | ----------------------------------- |
+| `trainingFloor`     | Home, "Une rééducation active"             | 4:3 landscape                        | The sprint track at floor level, the load area blurred behind.  | `training-track` (IMG_3371)         |
+| `trainingFloorWide` | Le cabinet, under the training floor scene | 21:9 (cropped 16:9 and 4:3 on phone) | The whole training floor seen from the entrance, wall lamps on. | `training-floor-wide` (IMG_3372)    |
+| `reception`         | Infos pratiques, "Venir au cabinet"        | 21:9 (cropped on phone)              | The reception desk under the gold logo.                         | `reception` (IMG_3966, bag cropped) |
+| `guidedMachines`    | Préparation physique, services             | 4:5 portrait                         | The guided-load machines on the walnut wall.                    | `guided-machines` (IMG_2531)        |
+| `freeWeights`       | Préparation physique, services             | 4:5 portrait                         | The rack, bench and bike by the window.                         | `free-weights` (IMG_2532)           |
+
+Video loops (`videos` in `src/content/photos.ts`): silent H.264 MP4, 480 × 854, with a WebP poster.
+They play only on screen, never with reduced motion, and have a pause button.
+
+| Loop            | Page                     | Source   |
+| --------------- | ------------------------ | -------- |
+| `treatmentRoom` | Soins, passive treatment | IMG_2557 |
+| `receptionWalk` | Le cabinet, "L’accueil"  | IMG_2834 |
+
+Photos were exported at three widths in AVIF (quality 55) and WebP (quality 78); videos with
+`ffmpeg -an -c:v libx264 -crf 26 -preset slow -movflags +faststart -vf scale=480:-2`.
+Left out: shots with readable brand names on equipment (bumper plates, cardio machines), a robot
+vacuum in the waiting area, and near-duplicates.
 
 ## Portraits
 
